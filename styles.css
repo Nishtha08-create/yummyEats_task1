@@ -1,0 +1,611 @@
+/*
+** ----------------------------------------------------
+** 1. BASE STYLES & VARIABLES
+** ----------------------------------------------------
+*/
+:root {
+    /* Warmer, Premium Color Palette */
+    --primary-color: #e74c3c;       /* Appetizing Red/Orange for CTA and Highlights */
+    --secondary-color: #2c3e50;     /* Dark Slate for Text and Dark BG */
+    --accent-color: #f39c12;        /* Gold/Yellow for secondary highlights/accents */
+    --text-color: #333333;
+    --light-bg: #fdfdfd;            /* Very light, clean background */
+    --mid-bg: #f0f0f0;              /* Light grey for distinction */
+    --dark-bg: var(--secondary-color);
+    --white: #ffffff;
+    --transition-speed: 0.3s;
+    --border-radius: 10px;          /* Slightly softer corners */
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+/* Home page centered H2 style */
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 50px;
+}
+
+/* A new utility class for left-aligned H2 in other pages (like Menu) */
+.h2-left-align::after {
+    left: 0;
+    transform: translateX(0);
+}
+
+
+.section {
+    /* सामान्य सेक्शन के लिए पैडिंग */
+    padding: 100px 5%;
+    min-height: 70vh; 
+    scroll-margin-top: 70px;
+    text-align: center;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+/* --- Utility Classes --- */
+.text-left { text-align: left; }
+.full-width-bg {
+    /* इस क्लास को How It Works सेक्शन पर लगाएंगे */
+    max-width: none !important; /* max-width को हटा दें */
+    margin: 0 !important;      /* मार्जिन हटा दें */
+    width: 100%;               /* पूरी चौड़ाई सुनिश्चित करें */
+}
+
+/*
+** ----------------------------------------------------
+** 2. NAVBAR (Fixed & Interactive) 
+** ----------------------------------------------------
+*/
+#navbar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--white); 
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+/* SCROLLED STATE (Dark/Solid Background) */
+#navbar.scrolled {
+    background-color: var(--dark-bg); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+#navbar.scrolled .logo,
+#navbar.scrolled .nav-item {
+    color: var(--white);
+}
+#navbar.scrolled .nav-links a::after {
+    background-color: var(--accent-color); 
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 25px;
+    padding: 5px 0;
+    position: relative;
+    transition: color var(--transition-speed);
+    font-weight: 600;
+}
+
+/* Hover/Active Effect */
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color); 
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: width var(--transition-speed);
+    border-radius: 50px;
+}
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+
+/*
+** ----------------------------------------------------
+** 3. BUTTONS (Refined Style) 
+** ----------------------------------------------------
+*/
+.btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+.primary-btn { 
+    background-color: var(--primary-color); 
+    color: var(--white); 
+    box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+}
+.primary-btn:hover { 
+    background-color: #c0392b; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(231, 76, 60, 0.5);
+}
+
+.secondary-btn { 
+    background-color: transparent; 
+    border: 2px solid var(--primary-color); 
+    color: var(--primary-color); 
+}
+.secondary-btn:hover { 
+    background-color: var(--primary-color); 
+    color: var(--white); 
+}
+
+.large-btn {
+    font-size: 1.2rem;
+    padding: 15px 35px;
+    margin-top: 30px;
+}
+
+
+/*
+** ----------------------------------------------------
+** 4. HOME SECTION (HERO) - **FIXED FOR FULL-SCREEN**
+** ----------------------------------------------------
+*/
+.bg-home {
+    background-image: url("img/pexels-chanwalrus-958545.jpg");
+}
+
+.hero {
+    scroll-margin-top: 0; 
+    background-size: cover;
+    background-position: center; 
+    /* FIX: अब यह हमेशा 100% स्क्रीन ऊँचाई लेगा */
+    min-height: 100vh; 
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* FIX: 'section' क्लास की डिफ़ॉल्ट पैडिंग को हटाता है */
+    padding: 0; 
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)); /* Gradient Overlay */
+    z-index: 1;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 900px;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    color: var(--white);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: #ecf0f1;
+}
+
+
+/*
+** ----------------------------------------------------
+** 5. MENU CARDS (Sleek Design) 
+** ----------------------------------------------------
+*/
+.featured-menu {
+    background-color: var(--light-bg);
+}
+
+.menu-grid {
+    display: grid;
+    /* FIX: 3-कॉलम लेआउट सुनिश्चित करता है */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.menu-item-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s; 
+    border: 1px solid #eee;
+}
+
+.menu-item-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.menu-item-card img {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.price {
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 800;
+    display: block;
+    margin: 10px 0 15px 0 ;
+}
+.order-btn {
+    /* Add a small margin-top to the button to separate it from the price */
+    margin-top: 5px; 
+    /* To make button full width in card content */
+    width: 100%; 
+    justify-content: center;
+}
+
+
+/*
+** ----------------------------------------------------
+** 6. PROCESS & CONTACT SECTIONS (Clean and Defined) 
+** ----------------------------------------------------
+*/
+.process-steps {
+    background-color: var(--mid-bg); 
+    padding: 100 px 5%;
+}
+.process-steps > * {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%; 
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.step-card {
+    flex: 1;
+    max-width: 300px;
+    padding: 40px 20px;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s;
+}
+.step-card:hover {
+    box-shadow: 0 10px 20px rgba(231, 76, 60, 0.2);
+}
+
+
+.step-card i {
+    font-size: 4rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.step-card h3 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Contact section (now uses full-page-bg) */
+.contact {
+    max-width: none !important; /* Full width */
+    padding-left: 5% ;
+    padding-right: 5%;
+    background-color: transparent; /* Remove old solid background */
+    min-height: 50vh !important;
+    color: var(--white); 
+    text-align: center;
+    /* --- NEW FLEXBOX ALIGNMENT FOR VERTICAL CENTER --- */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Content को वर्टिकली सेंटर में लाएं */
+    align-items: center; /* Content को हॉरिज़ॉन्टली सेंटर में लाएं */
+}
+.contact h2 { color: var(--white); }
+.contact p { color: #fdfdfd; }
+.contact-content { max-width: 800px; margin: 0 auto; width: 100% ; }
+/* Contact button override for dark background */
+.contact .primary-btn { 
+    background-color: var(--accent-color); 
+    box-shadow: 0 4px 8px rgba(243, 156, 18, 0.3);
+}
+.contact .primary-btn:hover {
+    background-color: #e67e22; 
+    box-shadow: 0 6px 12px rgba(243, 156, 18, 0.5);
+}
+
+
+/*
+** ----------------------------------------------------
+** 7. STYLING FOR ABOUT AND MENU PAGES 
+** ----------------------------------------------------
+*/
+/* Specific About Page Styling */
+.about-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin: 50px 0;
+}
+.stat-item {
+    text-align: center;
+}
+.stat-item .number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    line-height: 1;
+}
+.stat-item .label {
+    font-size: 1rem;
+    color: var(--text-color);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+
+/* Full Menu Page Styling (Reusing .menu-grid) */
+.category-heading {
+    margin-top: 60px; 
+    text-align: left;
+    font-size: 2rem;
+    color: var(--secondary-color); 
+    border-bottom: 3px solid var(--accent-color); 
+    padding-bottom: 5px;
+    margin-bottom: 40px;
+    display: inline-block;
+}
+
+
+/*
+** ----------------------------------------------------
+** 9. FULL PAGE BACKGROUNDS & CONTENT (Menu, About, Contact) - **FINAL FIXED**
+** ----------------------------------------------------
+*/
+.full-page-bg {
+    background-size: cover !important;
+    background-position: center !important;
+    /* FIX 1: Parallax हटाकर स्क्रॉलिंग BG इनेबल किया ताकि कंटेंट लंबा होने पर ग्रे BG न दिखे */
+    background-attachment: fixed !important; 
+    
+    /* FIX 2: min-height को auto किया, ताकि यह कंटेंट के साथ बढ़े */
+    min-height: auto; 
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* align-items: flex-start;  इसे हटाया, align-items: center डिफ़ॉल्ट रूप से सही काम करेगा */
+    padding: 0; /* कोई डिफ़ॉल्ट padding नहीं */
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+/* NOTE: .section-content-wrapper को ignore कर रहे हैं क्योंकि menu.html में यह इस्तेमाल नहीं हो रहा */
+
+
+/* NEW: Menu Page Content Wrapper (जो आपके कार्ड्स और हेडिंग को रखता है) */
+.menu-page-content {
+    /* FIX 3: Top padding को navbar के लिए सेट करें */
+    padding: 120px 5% 80px 5%; /* Top, Right, Bottom, Left */
+    max-width: var(--max-width); 
+    margin: 0 auto;
+    width: 100%;
+    /* FIX 4: flex-start वापस ऐड किया ताकि कंटेंट ऊपर से शुरू हो */
+    display: flex; 
+    flex-direction: column;
+    align-items: center; /* हेडिंग को सेंटर में लाने के लिए */
+}
+
+/* Menu Page Content Text Overrides (BG इमेज पर स्पष्ट दिखने के लिए) */
+.menu-page-content h1 {
+    font-size: 3rem;
+    color: var(--white); 
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.9); 
+    margin-bottom: 10px;
+    text-align: center; /* Heading को सेंटर किया */
+}
+.menu-intro-text {
+    font-size: 1.2rem; 
+    margin-bottom: 50px;
+    color: #fdfdfd; 
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+    text-align: center; /* Intro Text को सेंटर किया */
+}
+
+.menu-page-content .category-heading {
+    /* FIX: Category Heading को Left-Align करने के लिए ये स्टाइल्स */
+    width: 100%;
+    text-align: left;
+    color: var(--white); 
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+    border-bottom-color: var(--accent-color);
+}
+.menu-page-content .h2-left-align::after {
+    background-color: var(--accent-color);
+}
+
+
+/* Specific Background Images (डार्क ओवरले को और गहरा किया ताकि टेक्स्ट स्पष्ट दिखे) */
+.bg-menu {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), /* Darker Overlay */
+                      url('img/menu bg.jpg');
+                      background-size: cover; /* सुनिश्चित करें कि इमेज पूरी तरह कवर हो */
+    background-position: center; /* इमेज को सेंटर करें */
+}
+
+.bg-about {
+    background-image: linear-gradient(rgba(44, 62, 80, 0.5), rgba(44, 62, 80, 0.5)), /* Darker Overlay */
+                      url('img/about bg.jpg');
+                      background-size: cover; /* सुनिश्चित करें कि इमेज पूरी तरह कवर हो */
+    background-position: center; /* इमेज को सेंटर करें */
+}
+
+.bg-contact {
+    background-image: linear-gradient(rgba(219, 228, 238, 0.85), rgba(44, 62, 80, 0.85)), /* Dark Blue Overlay */
+                      url('https://images.unsplash.com/photo-1621255395724-c187315144d7?ixlib=rb-4.0.3&fit=crop&w=1920&q=80');
+    min-height: 50vh;
+}
+
+.image-gallery-flex {
+    display: flex; /* Flexbox activate करें */
+    justify-content: space-between; /* इमेजेज़ के बीच समान जगह दें */
+    align-items: center; /* इमेजेज़ को लंबवत (vertically) सेंटर करें (यदि उनकी ऊँचाई अलग है) */
+    margin-top: 50px;
+    margin-bottom: 20px; /* नीचे पैराग्राफ से थोड़ी दूरी */
+}
+
+.gallery-image {
+    /* सभी 3 इमेजेज़ के लिए कॉमन स्टाइल */
+    width: 30%; /* स्क्रीन का लगभग 30% चौड़ाई दें ताकि बीच में जगह (space-between) रहे */
+    height: 150px; /* एक निश्चित ऊँचाई (height) सेट करें */
+    object-fit: cover; /* इमेज को बिना विकृत (distort) किए फिट करें */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease; /* माउस हॉवर के लिए ट्रांजीशन */
+}
+
+.gallery-image:hover {
+    transform: scale(1.03); /* माउस हॉवर पर थोड़ा बढ़ाएँ */
+}
+/*
+** ----------------------------------------------------
+** 8. RESPONSIVENESS (FINAL FIXED)
+** ----------------------------------------------------
+*/
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+    .steps-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .about-stats {
+        flex-direction: column;
+    }
+    .full-page-bg {
+        background-attachment: scroll !important; /* Mobile पर Parallax अक्षम */
+    }
+    .menu-page-content {
+        /* FIX: Mobile पर पैडिंग एडजस्टमेंट */
+        padding: 100px 3% 50px 3%; 
+    }
+    .menu-page-content .category-heading {
+        /* Mobile पर हेडिंग को सेंटर न करें */
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile Navigation adjustments */
+    .nav-links {
+        display: none; 
+    }
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+    .section {
+        padding: 60px 5%;
+    }
+    .menu-page-content {
+        padding: 90px 15px 40px 15px; /* छोटी स्क्रीन के लिए और कम पैडिंग */
+    }
+    .menu-page-content h1 {
+        font-size: 2.5rem;
+    }
+    .image-gallery-flex {
+        flex-direction: column; /* छोटी स्क्रीन पर इमेजेज़ को एक के नीचे एक रखें */
+        gap: 20px;
+    }
+    .gallery-image {
+        width: 100%; /* छोटी स्क्रीन पर पूरी चौड़ाई लें */
+        height: 200px;
+    }
+}
